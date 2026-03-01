@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>WeatherNow</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+
+  <div class="container">
+    <h1>WeatherNow</h1>
+    <p class="subtitle">Check the current weather of any city</p>
+
+    <!-- Search Form -->
+    <form action="/weather" method="POST" class="search-form">
+      <input
+        type="text"
+        name="city"
+        placeholder="Enter city name"
+        required
+      />
+      <button type="submit">Get Weather</button>
+    </form>
+
+    <!-- Message (will be updated by backend or JS later) -->
+    <% if(message){ %>
+      <p><%= message %></p>
+    <% } %>
+    <!-- Weather Result -->
+    <% if(locals.weather){ %>
+    <div class="weather-card">
+      <h2>City Name: <strong><%= weather.city %></strong></h2>
+      <p>🌡 Temperature: <strong><%= weather.temp %> °C</strong></p>
+      <p>💨 Precipitation: <strong><%= weather.precipi %> km/h</strong></p>
+      <p>🧭 Condition Code: <strong><%= weather.code %></strong></p>
+    </div>
+    <% }else{ %>
+      <div class="welcome">
+        <h2>Welcome 👋</h2>
+        <p>Enter a city name to check the current weather</p>
+      </div>
+    <% } %>
+  </div>
+  <footer class="footer">
+    <p>
+      © <%= new Date().getFullYear() %> Niranjan Ravi · 
+      <a href="https://www.linkedin.com/in/niranjan-ravi-3a89bb361/" target="_blank">
+        LinkedIn
+      </a>
+    </p>
+  </footer>
+</body>
+</html>
